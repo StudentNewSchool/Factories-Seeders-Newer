@@ -10,8 +10,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run()
     {
-        Student::factory(15)->create()->each(function ($student) {
-            $courses = Course::factory(5)->create();
+        Student::factory(10)->create()->each(function ($student) {
+            $courses = Course::factory(1)->create();
 
             $courses->each(function ($course) use ($student) {
                 $student->courses()->attach($course->id, [

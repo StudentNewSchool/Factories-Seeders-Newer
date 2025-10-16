@@ -32,4 +32,5 @@ class SchoolController extends Controller
 
         return view('students.show', compact('student'));
     }
+
 }
