@@ -7,16 +7,17 @@ use App\Models\Course;
 
 class SchoolController extends Controller
 {
-    // Show all students with their enrolled courses
+    // Kini kay an awon tanan studyante ug unsa pd ilang kurso
     public function students()
     {
-        // Eager load courses to avoid N+1 problem
+
+        //Kini kay mo load ilang kurso aron di magkaproblema sa N+1 nga table
         $students = Student::with('courses')->get();
 
         return view('students.index', compact('students'));
     }
 
-    // Show all courses with their students
+    // Kini kay tan awon tanan kurso ug unsa pd ilang mga studyante
     public function courses()
     {
         $courses = Course::with('students')->get();
@@ -24,7 +25,7 @@ class SchoolController extends Controller
         return view('courses.index', compact('courses'));
     }
 
-    // Optional: Show details of one student with their courses and grades
+    // Kini kay specific nga studyante ug unsa pd iyang mga kurso
     public function studentDetails($id)
     {
         $student = Student::with('courses')->findOrFail($id);
